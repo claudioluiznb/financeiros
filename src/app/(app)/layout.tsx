@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LinkCarregando as Link } from "@/components/LinkCarregando";
 import { contexto } from "@/lib/dados";
 import { sair } from "@/app/login/actions";
 
@@ -14,7 +14,7 @@ const MENU = [
 ];
 
 export default async function LayoutApp({ children }: { children: React.ReactNode }) {
-  const { user, espacos } = await contexto();
+  const { user, espacos, erroBanco } = await contexto();
   return (
     <div className="min-h-screen md:grid md:grid-cols-[220px_minmax(0,1fr)]">
       <aside className="border-b border-linha bg-[#0d173d] p-3 md:min-h-screen md:border-r md:border-b-0">
@@ -40,7 +40,13 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
         </form>
       </aside>
       <main className="mx-auto w-full max-w-[1240px] p-4 md:p-6">
-        {espacos.length === 0 ? (
+        {erroBanco ? (
+          <div className="cartao space-y-2">
+            <h1 className="titulo">O banco recusou a leitura dos dados</h1>
+            <p className="mudo">Isso costuma ser falta de permissão nas tabelas. Confira se todas as migrations da pasta supabase/migrations foram rodadas no SQL Editor.</p>
+            <p className="erro">Mensagem do banco: {erroBanco}</p>
+          </div>
+        ) : espacos.length === 0 ? (
           <div className="cartao">
             <h1 className="titulo">Você ainda não tem acesso a nenhum espaço</h1>
             <p className="mudo mt-2">Peça ao dono do sistema para liberar seu acesso.</p>

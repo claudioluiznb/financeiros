@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { LinkCarregando as Link } from "@/components/LinkCarregando";
+import { SeletorMes } from "@/components/SeletorMes";
+import { anosDisponiveis } from "@/lib/periodo";
 import { contexto } from "@/lib/dados";
 import { brl, dataBr, mesAtual, mesCurto, somarMeses, ROTULO_TIPO } from "@/lib/formato";
 
@@ -65,7 +67,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
         ))}
         <span className="ml-auto flex items-center gap-1">
           <Link className="botao-sec flex items-center" href={q({ mes: somarMeses(mes, -1) })} aria-label="Mês anterior">‹</Link>
-          <span className="px-2 font-bold">{mesCurto(`${mes}-01`)}</span>
+          <SeletorMes mes={mes} anos={anosDisponiveis(Number(mesAtual().slice(0, 4)))} base={slug ? { espaco: slug } : {}} />
           <Link className="botao-sec flex items-center" href={q({ mes: somarMeses(mes, 1) })} aria-label="Próximo mês">›</Link>
         </span>
       </div>

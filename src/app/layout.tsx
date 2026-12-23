@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const titulo = Red_Hat_Display({ subsets: ["latin"], weight: ["500", "800"], variable: "--font-titulo" });
-const texto = Red_Hat_Text({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-texto" });
+// Fontes servidas do próprio repositório (Red Hat, licença OFL), sem depender do Google no build.
+const titulo = localFont({ src: "./fontes/red-hat-display.woff2", weight: "300 900", variable: "--font-titulo", display: "swap" });
+const texto = localFont({ src: "./fontes/red-hat-text.woff2", weight: "300 700", variable: "--font-texto", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Financeiro 3 em 1",

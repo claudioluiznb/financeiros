@@ -20,9 +20,10 @@ export async function middleware(req: NextRequest) {
     },
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims confere a assinatura do token localmente (chaves públicas em cache),
+  // sem ir ao servidor de login a cada clique.
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
   const caminho = req.nextUrl.pathname;
   const publica = PUBLICAS.some((p) => caminho.startsWith(p));
 
@@ -35,11 +36,10 @@ export async function middleware(req: NextRequest) {
     return r;
   };
 
-  if (!user) return publica ? res : redirecionar("/login");
+  if (!claims?.sub) return publica ? res : redirecionar("/login");
 
   // Verificação em duas etapas obrigatória: sem ela, só as telas de login, senha e 2FA.
-  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  const precisaMfa = aal?.currentLevel !== "aal2";
+  const precisaMfa = claims.aal !== "aal2";
   const liberadaSemMfa = publica || caminho.startsWith("/mfa") || caminho.startsWith("/definir-senha");
   if (precisaMfa && !liberadaSemMfa) return redirecionar("/mfa");
   if (!precisaMfa && (caminho === "/login" || caminho === "/mfa")) return redirecionar("/");

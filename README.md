@@ -28,7 +28,7 @@ Você vai precisar de contas gratuitas no [Supabase](https://supabase.com) (banc
 ### 1. Criar o banco no Supabase
 
 1. Crie um projeto novo. Em **Region**, escolha **South America (São Paulo)**. Guarde a senha do banco num gerenciador de senhas.
-2. Abra **SQL Editor**, cole o conteúdo de `supabase/migrations/0001_estrutura.sql` e clique em **Run**. Depois faça o mesmo com `0002_dados_iniciais.sql`.
+2. Abra **SQL Editor**, cole o conteúdo de `supabase/migrations/0001_estrutura.sql` e clique em **Run**. Depois faça o mesmo com `0002_dados_iniciais.sql` e com `0003_permissoes_api.sql`.
 3. Em **Authentication > Sign In / Providers**: desligue **Allow new users to sign up**.
 4. Em **Authentication > Multi-Factor**: confirme que **TOTP (App Authenticator)** está ligado.
 5. Em **Authentication > Policies** (ou Password settings): senha mínima de 12 caracteres, com letras e números, e ligue a proteção contra senhas vazadas se o plano permitir.
