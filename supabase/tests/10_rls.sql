@@ -1,7 +1,7 @@
 -- Testes de permissão. Rode depois do stub e das migrations:
 --   psql -v ON_ERROR_STOP=1 -f 00_stub_supabase.sql -f ../migrations/*.sql -f 10_rls.sql
 \set ON_ERROR_STOP 1
-grant select, insert, update, delete on all tables in schema public to authenticated;
+-- As permissões de tabela vêm de 0003_permissoes_api.sql (como no Supabase de verdade).
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-000000000001', 'dono@exemplo.com'),
@@ -81,8 +81,12 @@ rollback;
 
 begin;
 select pg_temp.como('00000000-0000-0000-0000-000000000001', 'aal2');
-with d as (delete from public.auditoria returning 1)
-select pg_temp.esperar('dono não consegue apagar a auditoria', (select count(*) from d), 0);
+do $$ begin
+  delete from public.auditoria;
+  if found then raise exception 'FALHOU: dono apagou a auditoria'; end if;
+  raise notice 'ok: dono não consegue apagar a auditoria';
+exception when insufficient_privilege then raise notice 'ok: dono não consegue apagar a auditoria';
+end $$;
 rollback;
 
 select pg_temp.esperar('auditoria registrou os lançamentos', (select count(*) from public.auditoria where tabela = 'lancamentos'), 3);
@@ -99,5 +103,14 @@ do $$ begin
 exception when raise_exception then
   if sqlerrm like 'FALHOU%' then raise; end if;
   raise notice 'ok: categoria precisa ser do mesmo espaço';
+end $$;
+rollback;
+
+begin;
+set local role anon;
+do $$ begin
+  perform 1 from public.lancamentos limit 1;
+  raise exception 'FALHOU: visitante sem login leu lançamentos';
+exception when insufficient_privilege then raise notice 'ok: visitante sem login não lê nada';
 end $$;
 rollback;
