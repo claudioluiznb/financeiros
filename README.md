@@ -33,10 +33,7 @@ Você vai precisar de contas gratuitas no [Supabase](https://supabase.com) (banc
 4. Em **Authentication > Multi-Factor**: confirme que **TOTP (App Authenticator)** está ligado.
 5. Em **Authentication > Policies** (ou Password settings): senha mínima de 12 caracteres, com letras e números, e ligue a proteção contra senhas vazadas se o plano permitir.
 6. Em **Authentication > URL Configuration**: em **Site URL** coloque o endereço do site (ex.: `https://financeiros.vercel.app`) e em **Redirect URLs** adicione `https://financeiros.vercel.app/**`.
-7. Em **Authentication > Emails > Templates**, troque o link dos modelos **Invite user** e **Reset password** por:
-   - Convite: `{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=invite&proximo=/definir-senha`
-   - Senha: `{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=recovery&proximo=/definir-senha`
-8. O e-mail padrão do Supabase envia poucos e-mails por hora. Para convites confiáveis, configure um SMTP próprio em **Authentication > Emails > SMTP Settings** (ex.: Resend ou o e-mail do seu domínio).
+7. Os modelos de e-mail padrão do Supabase funcionam como estão, não precisa editar. O e-mail padrão envia poucos e-mails por hora; se precisar mandar muitos convites, configure um SMTP próprio em **Authentication > Emails > SMTP Settings** (ex.: Resend ou o e-mail do seu domínio).
 
 ### 2. Criar o seu usuário de dono
 
