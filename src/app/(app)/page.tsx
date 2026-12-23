@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LinkCarregando as Link } from "@/components/LinkCarregando";
 import { contexto } from "@/lib/dados";
 import { brl, dataBr, mesAtual, mesCurto, somarMeses, ROTULO_TIPO } from "@/lib/formato";
 

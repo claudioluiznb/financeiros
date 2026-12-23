@@ -114,3 +114,17 @@ do $$ begin
 exception when insufficient_privilege then raise notice 'ok: visitante sem login não lê nada';
 end $$;
 rollback;
+
+-- Perfil financeiro: lança e edita só o que ele mesmo lançou
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000004', 'fin@exemplo.com');
+insert into public.membros (espaco_id, user_id, perfil)
+select id, '00000000-0000-0000-0000-000000000004', 'financeiro' from public.espacos where slug = 'tedpay';
+begin;
+select pg_temp.como('00000000-0000-0000-0000-000000000004', 'aal2');
+insert into public.lancamentos (espaco_id, tipo, data, descricao, valor)
+select id, 'despesa', '2026-12-03', 'do financeiro', 5 from public.espacos where slug = 'tedpay';
+with u as (update public.lancamentos set valor = 6 where descricao = 'do financeiro' returning 1)
+select pg_temp.esperar('financeiro edita o que lançou', (select count(*) from u), 1);
+with u as (update public.lancamentos set valor = 7 where descricao = 'Teste tedpay' returning 1)
+select pg_temp.esperar('financeiro não edita o dos outros', (select count(*) from u), 0);
+rollback;

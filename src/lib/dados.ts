@@ -11,10 +11,10 @@ export type Perfil = "dono" | "gestor" | "financeiro" | "contador" | "leitura";
 /** Usuário logado, espaços que ele vê e o perfil em cada um. */
 export const contexto = cache(async () => {
   const supabase = await criarCliente();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims?.sub) redirect("/login");
+  const user = { id: claims.sub, email: (claims.email as string | undefined) ?? "" };
   const [{ data: espacos, error: e1 }, { data: membros, error: e2 }] = await Promise.all([
     supabase.from("espacos").select("id, slug, nome, tipo, cor, cnpj, regime").order("ordem"),
     supabase.from("membros").select("espaco_id, perfil").eq("user_id", user.id),
