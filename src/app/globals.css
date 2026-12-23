@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fundo: #0b1433;
+  --color-painel: #111c45;
+  --color-painel2: #18245a;
+  --color-linha: #2a3878;
+  --color-texto: #eef1ff;
+  --color-mudo: #a9b3dc;
+  --color-ted: #3b4fd8;
+  --color-cl: #4fc1c6;
+  --color-pes: #f7e463;
+  --color-alerta: #e8452c;
+  --font-sans: var(--font-texto), system-ui, sans-serif;
+  --font-display: var(--font-titulo), system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; }
+body { background: var(--color-fundo); color: var(--color-texto); }
+* { min-width: 0; }
+
+@layer components {
+  .tela-centro { @apply flex min-h-screen items-center justify-center p-4; }
+  .cartao { @apply rounded-xl border border-linha bg-painel p-5; }
+  .titulo { @apply font-display text-2xl font-extrabold; }
+  .subtitulo { @apply font-display text-lg font-extrabold; }
+  .mudo { @apply text-mudo; }
+  .erro { @apply rounded-md bg-alerta/20 px-3 py-2 text-sm text-red-200; }
+  .ok { @apply rounded-md bg-cl/20 px-3 py-2 text-sm text-cyan-100; }
+  .campo { @apply flex flex-col gap-1 text-sm text-mudo; }
+  .campo input, .campo select, .campo textarea, .entrada {
+    @apply min-h-11 rounded-md border border-linha bg-fundo px-3 text-base text-texto outline-none focus:border-cl;
+  }
+  .botao { @apply min-h-11 rounded-md bg-cl px-4 font-bold text-fundo hover:brightness-110 disabled:opacity-50; }
+  .botao-sec { @apply min-h-11 rounded-md border border-linha bg-painel2 px-4 text-texto hover:border-cl; }
+  .botao-perigo { @apply min-h-11 rounded-md border border-alerta/60 px-4 text-red-200 hover:bg-alerta/20; }
+  .link { @apply text-cl underline-offset-2 hover:underline; }
+  .tabela { @apply w-full border-collapse text-sm; }
+  .tabela th { @apply border-b border-linha px-2 py-2 text-left font-display font-extrabold text-mudo; }
+  .tabela td { @apply border-b border-linha/60 px-2 py-2 align-top; }
+  .rolar { @apply overflow-x-auto; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-painel2 px-2.5 py-0.5 text-xs font-bold; }
+}
+
+:focus-visible { outline: 2px solid var(--color-pes); outline-offset: 2px; }
