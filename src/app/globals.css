@@ -26,6 +26,7 @@ body { background: var(--color-fundo); color: var(--color-texto); }
   .subtitulo { @apply font-display text-lg font-extrabold; }
   .mudo { @apply text-mudo; }
   .erro { @apply rounded-md bg-alerta/20 px-3 py-2 text-sm text-red-200; }
+  .aviso { @apply rounded-md bg-pes/15 px-3 py-2 text-sm text-texto; }
   .ok { @apply rounded-md bg-cl/20 px-3 py-2 text-sm text-cyan-100; }
   .campo { @apply flex flex-col gap-1 text-sm text-mudo; }
   .campo input, .campo select, .campo textarea, .entrada {
